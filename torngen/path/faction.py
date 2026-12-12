@@ -11,6 +11,7 @@ from ..schema.faction_chains_response import FactionChainsResponse
 from ..schema.faction_contributors_response import FactionContributorsResponse
 from ..schema.faction_crime_exp_response import FactionCrimeExpResponse
 from ..schema.faction_crimes_response import FactionCrimesResponse
+from ..schema.faction_headlines_response import FactionHeadlinesResponse
 from ..schema.faction_hof_response import FactionHofResponse
 from ..schema.faction_inventory_response import FactionInventoryResponse
 from ..schema.faction_lookup_response import FactionLookupResponse
@@ -83,6 +84,7 @@ class Faction(BaseQuery):
         "/faction/revives",
         RevivesResponse,
         filters=Parameter("filters", "query", required=False, deprecated=False),
+        sortby=Parameter("sortby", "query", required=False, deprecated=False),
         limit=Parameter("limit", "query", required=False, deprecated=False),
         sort=Parameter("sort", "query", required=False, deprecated=False),
         to=Parameter("to", "query", required=False, deprecated=False),
@@ -94,10 +96,11 @@ class Faction(BaseQuery):
     )
     """
     `/faction/revives`: Get your faction's detailed revives
-    Requires limited access key with faction API access permissions.
+    Requires minimal access key with faction API access permissions.
 
     # Parameters
-    - filters : It&#39;s possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. It&#39;s also possible to combine this with &#39;idFilter&#39;. This filter allows using from/to to filter by ids instead of timestamps.
+    - filters : It&#39;s possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. &#39;idFilter&#39; is deprecated: it&#39;s replaced with the &#39;sortby=id&#39; query parameter and will be removed on 1st of July 2027.
+    - sortby : Field used for the sort, from &amp; to query parameters. With `id`, from &amp; to are ids instead of timestamps.
     - limit : N/A
     - sort : Sorted by the greatest timestamps
     - to : Timestamp that sets the upper limit for the data returned. Data returned will be up to and including this time
@@ -105,7 +108,7 @@ class Faction(BaseQuery):
     - striptags : Determines if fields include HTML or not (&#39;Hospitalized by &lt;a href=...&gt;user&lt;/a&gt;&#39; vs &#39;Hospitalized by user&#39;).
     - timestamp : Timestamp to bypass cache
     - comment : Comment for your tool/service/bot/website to be visible in the logs.
-    - key : API key (Limited). It&#39;s not required to use this parameter when passing the API key via the Authorization header.
+    - key : API key (Minimal). It&#39;s not required to use this parameter when passing the API key via the Authorization header.
     
     """
 
@@ -285,6 +288,7 @@ class Faction(BaseQuery):
         "/faction/revivesFull",
         RevivesFullResponse,
         filters=Parameter("filters", "query", required=False, deprecated=False),
+        sortby=Parameter("sortby", "query", required=False, deprecated=False),
         limit=Parameter("limit", "query", required=False, deprecated=False),
         sort=Parameter("sort", "query", required=False, deprecated=False),
         to=Parameter("to", "query", required=False, deprecated=False),
@@ -296,10 +300,11 @@ class Faction(BaseQuery):
     )
     """
     `/faction/revivesFull`: Get your faction's simplified revives
-    Requires limited access key with faction API access permissions.
+    Requires minimal access key with faction API access permissions.
 
     # Parameters
-    - filters : It&#39;s possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. It&#39;s also possible to combine this with &#39;idFilter&#39;. This filter allows using from/to to filter by ids instead of timestamps.
+    - filters : It&#39;s possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. &#39;idFilter&#39; is deprecated: it&#39;s replaced with the &#39;sortby=id&#39; query parameter and will be removed on 1st of July 2027.
+    - sortby : Field used for the sort, from &amp; to query parameters. With `id`, from &amp; to are ids instead of timestamps.
     - limit : N/A
     - sort : Sorted by the greatest timestamps
     - to : Timestamp that sets the upper limit for the data returned. Data returned will be up to and including this time
@@ -307,7 +312,7 @@ class Faction(BaseQuery):
     - striptags : Determines if fields include HTML or not (&#39;Hospitalized by &lt;a href=...&gt;user&lt;/a&gt;&#39; vs &#39;Hospitalized by user&#39;).
     - timestamp : Timestamp to bypass cache
     - comment : Comment for your tool/service/bot/website to be visible in the logs.
-    - key : API key (Limited). It&#39;s not required to use this parameter when passing the API key via the Authorization header.
+    - key : API key (Minimal). It&#39;s not required to use this parameter when passing the API key via the Authorization header.
     
     """
 
@@ -443,7 +448,7 @@ class Faction(BaseQuery):
     )
     """
     `/faction/inventory`: Get your faction's inventory items.
-    <b>Cached selection (1 hour, all items cached at once).</b> Requires limited access key.
+    <b>Cached selection (5 minutes, all items cached at once).</b> Requires limited access key.
 
     # Parameters
     - cat : Armory category
@@ -452,6 +457,26 @@ class Faction(BaseQuery):
     - timestamp : Timestamp to bypass cache
     - comment : Comment for your tool/service/bot/website to be visible in the logs.
     - key : API key (Limited). It&#39;s not required to use this parameter when passing the API key via the Authorization header.
+    
+    """
+
+    headlines = Path(
+        "/faction/headlines",
+        FactionHeadlinesResponse,
+        striptags=Parameter("striptags", "query", required=False, deprecated=False),
+        timestamp=Parameter("timestamp", "query", required=False, deprecated=False),
+        comment=Parameter("comment", "query", required=False, deprecated=False),
+        key=Parameter("key", "query", required=False, deprecated=False),
+    )
+    """
+    `/faction/headlines`: Get your faction's news ticker headlines
+    Requires minimal access key with faction API access permissions. Returns the headlines currently shown in your faction's news ticker. 'importance' is 'urgent' for headlines marked as urgent.
+
+    # Parameters
+    - striptags : Determines if fields include HTML or not (&#39;Hospitalized by &lt;a href=...&gt;user&lt;/a&gt;&#39; vs &#39;Hospitalized by user&#39;).
+    - timestamp : Timestamp to bypass cache
+    - comment : Comment for your tool/service/bot/website to be visible in the logs.
+    - key : API key (Minimal). It&#39;s not required to use this parameter when passing the API key via the Authorization header.
     
     """
 
@@ -577,6 +602,7 @@ class Faction(BaseQuery):
         "/faction/attacksfull",
         AttacksFullResponse,
         filters=Parameter("filters", "query", required=False, deprecated=False),
+        sortby=Parameter("sortby", "query", required=False, deprecated=False),
         limit=Parameter("limit", "query", required=False, deprecated=False),
         sort=Parameter("sort", "query", required=False, deprecated=False),
         to=Parameter("to", "query", required=False, deprecated=False),
@@ -590,7 +616,8 @@ class Faction(BaseQuery):
     Requires limited access key with faction API access permissions.
 
     # Parameters
-    - filters : It&#39;s possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. It&#39;s also possible to combine this with &#39;idFilter&#39;. This filter allows using from/to to filter by ids instead of timestamps.
+    - filters : It&#39;s possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. &#39;idFilter&#39; is deprecated: it&#39;s replaced with the &#39;sortby=id&#39; query parameter and will be removed on 1st of July 2027.
+    - sortby : Field used for the sort, from &amp; to query parameters. With `id`, from &amp; to are ids instead of timestamps.
     - limit : N/A
     - sort : Sorted by the greatest timestamps
     - to : Timestamp that sets the upper limit for the data returned. Data returned will be up to and including this time
@@ -623,6 +650,7 @@ class Faction(BaseQuery):
         "/faction/attacks",
         AttacksResponse,
         filters=Parameter("filters", "query", required=False, deprecated=False),
+        sortby=Parameter("sortby", "query", required=False, deprecated=False),
         limit=Parameter("limit", "query", required=False, deprecated=False),
         sort=Parameter("sort", "query", required=False, deprecated=False),
         to=Parameter("to", "query", required=False, deprecated=False),
@@ -636,7 +664,8 @@ class Faction(BaseQuery):
     Requires limited access key with faction API access permissions.
 
     # Parameters
-    - filters : It&#39;s possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. It&#39;s also possible to combine this with &#39;idFilter&#39;. This filter allows using from/to to filter by ids instead of timestamps.
+    - filters : It&#39;s possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. &#39;idFilter&#39; is deprecated: it&#39;s replaced with the &#39;sortby=id&#39; query parameter and will be removed on 1st of July 2027.
+    - sortby : Field used for the sort, from &amp; to query parameters. With `id`, from &amp; to are ids instead of timestamps.
     - limit : N/A
     - sort : Sorted by the greatest timestamps
     - to : Timestamp that sets the upper limit for the data returned. Data returned will be up to and including this time
@@ -875,7 +904,8 @@ class Faction(BaseQuery):
         "/faction/crimes",
         FactionCrimesResponse,
         cat=Parameter("cat", "query", required=False, deprecated=False),
-        filters=Parameter("filters", "query", required=False, deprecated=False),
+        sortby=Parameter("sortby", "query", required=False, deprecated=False),
+        filters=Parameter("filters", "query", required=False, deprecated=True),
         limit=Parameter("limit", "query", required=False, deprecated=False),
         offset=Parameter("offset", "query", required=False, deprecated=False),
         from_=Parameter("from", "query", required=False, deprecated=False),
@@ -891,7 +921,8 @@ class Faction(BaseQuery):
 
     # Parameters
     - cat : Category of organized crimes returned. Category &#39;available&#39; includes both &#39;recruiting&#39; &amp; &#39;planning&#39;, and category &#39;completed&#39; includes both &#39;successful&#39; &amp; &#39;failure&#39; Default category is &#39;all&#39;.
-    - filters : It&#39;s possible to set this parameter to specify a field used for the sort, from &amp; to query parameters. If not specified, the field will default to the category sorting as described above.
+    - sortby : Field used for the sort, from &amp; to query parameters. If not specified, the field will default to the category sorting as described above.
+    - filters : Replaced with &#39;sortby&#39; query parameter. Will be removed on 1st of July 2027. (DEPRECATED) 
     - limit : N/A
     - offset : N/A
     - from_ : Timestamp that sets the lower limit for the data returned. Data returned will be after this time
