@@ -2,10 +2,10 @@ import typing
 from dataclasses import dataclass
 
 from ..base_schema import BaseSchema
+from .auction_house_item_details import AuctionHouseItemDetails
 from .auction_house_stackable_item import AuctionHouseStackableItem
 from .auction_listing_id import AuctionListingId
 from .basic_user import BasicUser
-from .torn_item_details import TornItemDetails
 
 
 @dataclass
@@ -17,7 +17,7 @@ class AuctionHouseListing(BaseSchema):
     timestamp: int
     seller: BasicUser
     price: int
-    item: TornItemDetails | AuctionHouseStackableItem
+    item: AuctionHouseItemDetails | AuctionHouseStackableItem
     id: AuctionListingId
     buyer: BasicUser
     bids: int
@@ -29,7 +29,7 @@ class AuctionHouseListing(BaseSchema):
             seller=BaseSchema.parse(data.get("seller"), BasicUser),
             price=BaseSchema.parse(data.get("price"), int),
             item=BaseSchema.parse(
-                data.get("item"), TornItemDetails | AuctionHouseStackableItem
+                data.get("item"), AuctionHouseItemDetails | AuctionHouseStackableItem
             ),
             id=BaseSchema.parse(data.get("id"), AuctionListingId),
             buyer=BaseSchema.parse(data.get("buyer"), BasicUser),
