@@ -16,6 +16,7 @@ class FactionCrimeUser(BaseSchema):
     progress: int | float
     outcome_duration: typing.Optional[None | int]
     outcome: None | FactionCrimeUserOutcome
+    name: str
     joined_at: int
     item_outcome: None | FactionCrimeUserItemOutcome
     id: UserId
@@ -30,6 +31,7 @@ class FactionCrimeUser(BaseSchema):
             outcome=BaseSchema.parse(
                 data.get("outcome"), None | FactionCrimeUserOutcome
             ),
+            name=BaseSchema.parse(data.get("name"), str),
             joined_at=BaseSchema.parse(data.get("joined_at"), int),
             item_outcome=BaseSchema.parse(
                 data.get("item_outcome"), None | FactionCrimeUserItemOutcome

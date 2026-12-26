@@ -11,14 +11,14 @@ class FactionSlotPositionInfo(BaseSchema):
     JSON object of `FactionSlotPositionInfo`.
     """
 
-    number: int
+    number: typing.Optional[int]
     label: str
     id: TornOrganizedCrimePositionId
 
     @staticmethod
     def parse(data):
         return FactionSlotPositionInfo(
-            number=BaseSchema.parse(data.get("number"), int),
+            number=BaseSchema.parse(data.get("number"), typing.Optional[int]),
             label=BaseSchema.parse(data.get("label"), str),
             id=BaseSchema.parse(data.get("id"), TornOrganizedCrimePositionId),
         )

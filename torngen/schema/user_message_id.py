@@ -1,3 +1,3 @@
 import typing
 
-UserMessageId = typing.NewType("UserMessageId", int)
+UserMessageId = str | int
