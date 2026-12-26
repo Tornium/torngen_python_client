@@ -16,6 +16,7 @@ class FactionCrimeRewardPayout(BaseSchema):
     percentage: int | float
     paid_by: UserId
     paid_at: int
+    amount: None | int
 
     @staticmethod
     def parse(data):
@@ -24,4 +25,5 @@ class FactionCrimeRewardPayout(BaseSchema):
             percentage=BaseSchema.parse(data.get("percentage"), int | float),
             paid_by=BaseSchema.parse(data.get("paid_by"), UserId),
             paid_at=BaseSchema.parse(data.get("paid_at"), int),
+            amount=BaseSchema.parse(data.get("amount"), None | int),
         )
