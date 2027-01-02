@@ -25,7 +25,7 @@ class MarketPropertyTypeId(BaseQuery):
     )
     """
     `/market/{propertyTypeId}/properties`: Get properties market listings
-    <b>Globally cached selection.</b> Requires public access key.
+    <b>Globally cached selection (1 hour).</b> Requires public access key.
 
     # Parameters
     - propertyTypeId : Property type id
@@ -44,6 +44,7 @@ class MarketPropertyTypeId(BaseQuery):
         propertyTypeId=Parameter(
             "propertyTypeId", "path", required=True, deprecated=False
         ),
+        sortby=Parameter("sortby", "query", required=False, deprecated=False),
         offset=Parameter("offset", "query", required=False, deprecated=False),
         limit=Parameter("limit", "query", required=False, deprecated=False),
         sort=Parameter("sort", "query", required=False, deprecated=False),
@@ -53,10 +54,11 @@ class MarketPropertyTypeId(BaseQuery):
     )
     """
     `/market/{propertyTypeId}/rentals`: Get properties rental listings
-    <b>Globally cached selection.</b> Requires public access key.
+    <b>Globally cached selection (1 hour).</b> Requires public access key.
 
     # Parameters
     - propertyTypeId : Property type id
+    - sortby : Field the listings are sorted by, in the direction of &#39;sort&#39;. With the default &#39;happy&#39;, listings are sorted by happy from highest to lowest, and &#39;sort&#39; sets the direction of the cost per day within the same happy.
     - offset : N/A
     - limit : N/A
     - sort : Sorted by the greatest timestamps

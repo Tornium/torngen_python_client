@@ -2,6 +2,7 @@ import typing
 from dataclasses import dataclass
 
 from ..base_schema import BaseSchema
+from .key_log_parameter_name_enum import KeyLogParameterNameEnum
 
 
 @dataclass
@@ -17,6 +18,12 @@ class KeyLogResponse(BaseSchema):
                 "type": str,
                 "timestamp": int,
                 "selections": str,
+                "parameters": typing.List[
+                    typing.TypedDict(
+                        "", {"value": str, "name": KeyLogParameterNameEnum}
+                    )
+                ],
+                "is_cached": bool,
                 "ip": str,
                 "id": None | str | int,
                 "comment": typing.Optional[None | str],
@@ -36,6 +43,12 @@ class KeyLogResponse(BaseSchema):
                             "type": str,
                             "timestamp": int,
                             "selections": str,
+                            "parameters": typing.List[
+                                typing.TypedDict(
+                                    "", {"value": str, "name": KeyLogParameterNameEnum}
+                                )
+                            ],
+                            "is_cached": bool,
                             "ip": str,
                             "id": None | str | int,
                             "comment": typing.Optional[None | str],
