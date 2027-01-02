@@ -1,0 +1,7 @@
+import typing
+
+from .error_daily_read_limit_reached import ErrorDailyReadLimitReached
+from .error_key_change_cooldown import ErrorKeyChangeCooldown
+from .error_too_many_requests import ErrorTooManyRequests
+
+ApiError429 = ErrorDailyReadLimitReached | ErrorKeyChangeCooldown | ErrorTooManyRequests

@@ -2,6 +2,7 @@ from ..base_path import Path
 from ..base_query import BaseQuery
 from ..parameter import Parameter
 from ..schema.torn_honors_response import TornHonorsResponse
+from ..schema.torn_item_bonuses_response import TornItemBonusesResponse
 from ..schema.torn_item_details_response import TornItemDetailsResponse
 from ..schema.torn_item_stats_response import TornItemStatsResponse
 from ..schema.torn_items_response import TornItemsResponse
@@ -109,6 +110,26 @@ class TornIds(BaseQuery):
 
     # Parameters
     - ids : Item uid or a list of item uids (comma separated), 25 uids maximum
+    - timestamp : Timestamp to bypass cache
+    - comment : Comment for your tool/service/bot/website to be visible in the logs.
+    - key : API key (Public). It&#39;s not required to use this parameter when passing the API key via the Authorization header.
+    
+    """
+
+    itembonuses = Path(
+        "/torn/{ids}/itembonuses",
+        TornItemBonusesResponse,
+        ids=Parameter("ids", "path", required=True, deprecated=False),
+        timestamp=Parameter("timestamp", "query", required=False, deprecated=False),
+        comment=Parameter("comment", "query", required=False, deprecated=False),
+        key=Parameter("key", "query", required=False, deprecated=False),
+    )
+    """
+    `/torn/{ids}/itembonuses`: Get information about specific weapon and armor bonuses
+    Requires public key. For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it. For armor bonuses, 'items' lists the armor pieces that have the bonus.
+
+    # Parameters
+    - ids : Bonus id or a list of bonus ids (comma separated)
     - timestamp : Timestamp to bypass cache
     - comment : Comment for your tool/service/bot/website to be visible in the logs.
     - key : API key (Public). It&#39;s not required to use this parameter when passing the API key via the Authorization header.

@@ -4,6 +4,7 @@ from ..parameter import Parameter
 from ..schema.companies_search_response import CompaniesSearchResponse
 from ..schema.company_applications_response import CompanyApplicationsResponse
 from ..schema.company_employees_response import CompanyEmployeesResponse
+from ..schema.company_income_chart_response import CompanyIncomeChartResponse
 from ..schema.company_lookup_response import CompanyLookupResponse
 from ..schema.company_profile_response_mixed import CompanyProfileResponseMixed
 from ..schema.company_stock_response import CompanyStockResponse
@@ -114,6 +115,28 @@ class Company(BaseQuery):
     Requires limited access key.
 
     # Parameters
+    - timestamp : Timestamp to bypass cache
+    - comment : Comment for your tool/service/bot/website to be visible in the logs.
+    - key : API key (Limited). It&#39;s not required to use this parameter when passing the API key via the Authorization header.
+    
+    """
+
+    incomechart = Path(
+        "/company/incomechart",
+        CompanyIncomeChartResponse,
+        cat=Parameter("cat", "query", required=False, deprecated=False),
+        sort=Parameter("sort", "query", required=False, deprecated=False),
+        timestamp=Parameter("timestamp", "query", required=False, deprecated=False),
+        comment=Parameter("comment", "query", required=False, deprecated=False),
+        key=Parameter("key", "query", required=False, deprecated=False),
+    )
+    """
+    `/company/incomechart`: Get your company's income chart
+    Requires limited access key. Only available to the company director. Returns the income of the last month by default, or the full history of the company with the 'full' category. The totals cover the returned days.
+
+    # Parameters
+    - cat : Period of the chart. Defaults to &#39;month&#39;.
+    - sort : Sorted by the greatest timestamps
     - timestamp : Timestamp to bypass cache
     - comment : Comment for your tool/service/bot/website to be visible in the logs.
     - key : API key (Limited). It&#39;s not required to use this parameter when passing the API key via the Authorization header.

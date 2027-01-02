@@ -19,7 +19,7 @@ class UserTradeId(BaseQuery):
     )
     """
     `/user/{tradeId}/trade`: Get your detailed trade
-    Requires limited access key. Only possible to get trades you participated in.
+    Requires limited access key. Only possible to get trades you participated in. A finished trade can be requested by its 'id' from the finished trades list or by the id it had while ongoing, which is the 'trade_id' in logs. The returned 'id' is always the one from the finished trades list.
 
     # Parameters
     - tradeId : Trade id

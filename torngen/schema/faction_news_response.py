@@ -2,8 +2,10 @@ import typing
 from dataclasses import dataclass
 
 from ..base_schema import BaseSchema
-from .faction_news import FactionNews
-from .request_metadata_with_links import RequestMetadataWithLinks
+from .news import News
+from .request_metadata_with_links_and_nanostamp import (
+    RequestMetadataWithLinksAndNanostamp,
+)
 
 
 @dataclass
@@ -12,12 +14,14 @@ class FactionNewsResponse(BaseSchema):
     JSON object of `FactionNewsResponse`.
     """
 
-    news: typing.List[FactionNews]
-    _metadata: RequestMetadataWithLinks
+    news: typing.List[News]
+    _metadata: RequestMetadataWithLinksAndNanostamp
 
     @staticmethod
     def parse(data):
         return FactionNewsResponse(
-            news=BaseSchema.parse(data.get("news"), typing.List[FactionNews]),
-            _metadata=BaseSchema.parse(data.get("_metadata"), RequestMetadataWithLinks),
+            news=BaseSchema.parse(data.get("news"), typing.List[News]),
+            _metadata=BaseSchema.parse(
+                data.get("_metadata"), RequestMetadataWithLinksAndNanostamp
+            ),
         )
